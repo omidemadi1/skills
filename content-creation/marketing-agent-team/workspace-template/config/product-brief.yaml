@@ -1,0 +1,27 @@
+# Product brief for a digital product. Version 1 supports digital products only.
+# Content may only claim features listed here.
+
+product:
+  name: "TODO"
+  type: digital
+  outcome: "TODO"             # the result the user gets, in one sentence
+  current_version: "TODO"
+  features: []                # the only features content may mention
+  platforms: []               # web, android, ios
+
+price:
+  model: "TODO"               # one_time, subscription, or hybrid
+  amount: "TODO"
+  currency: "TODO"
+
+trial:
+  available: false            # boolean
+  description: ""
+
+demo:
+  available: false            # boolean
+  test_account: ""            # reference only. Keep credentials in config/.env.
+
+purchase_url: "TODO"          # https only
+refund_policy: "TODO"
+data_policy_url: "TODO"

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Production Package",
+  "description": "Output of the scriptwriter and input to the reviewer and video producer. All text values are in the market language unless noted.",
+  "type": "object",
+  "required": ["idea_id", "meta", "funnel_goal", "content_type", "route", "hook", "shots", "cta", "claims", "caption", "compliance"],
+  "properties": {
+    "idea_id": {"type": "integer"},
+    "meta": {
+      "type": "object",
+      "required": ["language", "direction", "platform", "aspect_ratio", "target_length_s"],
+      "properties": {
+        "language": {"type": "string", "description": "BCP-47 code from market.yaml"},
+        "direction": {"enum": ["ltr", "rtl"]},
+        "platform": {"type": "string"},
+        "aspect_ratio": {"enum": ["9:16", "1:1", "4:5", "16:9"]},
+        "target_length_s": {"type": "number", "minimum": 5, "maximum": 90}
+      }
+    },
+    "funnel_goal": {"enum": ["awareness", "trust", "direct_sale"]},
+    "content_type": {"enum": ["demo", "explainer", "narrative", "text_led"]},
+    "route": {"enum": ["screen_capture", "code_render", "generated_video", "static_slides"]},
+    "hook": {
+      "type": "object",
+      "required": ["first_3s_text", "technique"],
+      "properties": {
+        "first_3s_text": {"type": "string"},
+        "technique": {"type": "string", "description": "technique id from scenario-writing/references/techniques.md"}
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "duration_s", "voiceover", "on_screen_text"],
+        "properties": {
+          "id": {"type": "string"},
+          "duration_s": {"type": "number", "minimum": 0.5, "maximum": 10},
+          "voiceover": {"type": "string"},
+          "on_screen_text": {"type": "string"},
+          "image_prompt": {"type": "string", "description": "used by generated_video and static_slides routes"},
+          "motion_prompt": {"type": "string", "description": "used by generated_video route"},
+          "capture_steps": {"type": "array", "items": {"type": "string"}, "description": "used by screen_capture route, in English"},
+          "scene_spec": {"type": "object", "description": "used by code_render route"},
+          "reference_ids": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "cta": {
+      "type": "object",
+      "required": ["text", "destination", "tracked"],
+      "properties": {
+        "text": {"type": "string"},
+        "destination": {"enum": ["trial", "demo", "purchase", "comment_keyword"]},
+        "tracked": {"type": "boolean", "const": true}
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text"],
+        "properties": {
+          "id": {"type": "string"},
+          "text": {"type": "string", "description": "the claim in English, for the reviewer"},
+          "shot_ids": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "caption": {"type": "string"},
+    "compliance": {
+      "type": "object",
+      "required": ["ai_disclosure"],
+      "properties": {
+        "ai_disclosure": {"type": "boolean"},
+        "notes": {"type": "string", "description": "in English"}
+      }
+    },
+    "pending_tasks": {"type": "array", "items": {"type": "integer"}, "description": "task ids blocking part of this package"}
+  }
+}

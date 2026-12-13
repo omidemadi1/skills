@@ -1,0 +1,12 @@
+# Market and language settings. Every agent reads this file. No agent assumes a language.
+
+language: "TODO"              # BCP-47 code, for example "fa", "en", "ar", "de"
+direction: "TODO"             # "ltr" or "rtl". Must match the language.
+currency: "TODO"              # ISO 4217 code, for example "USD"
+timezone: "TODO"              # IANA name, for example "Europe/London"
+platforms: []                 # for example: [instagram, tiktok, youtube_shorts]
+trend_sources: []             # approved sources only. See agents/trend-scout/skills/trend-scan.
+keywords: []                  # seed search terms, written in the market language
+dedup_threshold: 0.5          # similarity at or above this value counts as a duplicate (0 to 1)
+ai_disclosure_required: true  # set to true when the market or platform requires AI-content labels
+seed_accounts: []             # accounts used as the cold-start baseline

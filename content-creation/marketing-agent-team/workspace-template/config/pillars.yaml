@@ -1,0 +1,8 @@
+# Content pillars (the Content Map). Trend Scout only produces content that fits a pillar.
+
+pillars:
+  - id: TODO
+    name: "TODO"
+    description: "TODO"
+    example_topics: []
+    excluded_topics: []

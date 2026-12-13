@@ -24,15 +24,13 @@ Subagents go to `~/.agents/agents/` (Qoder) or the agent's equivalent.
 
 ### Design & brand creation
 Use when creating a visual identity, UI, brand assets, or working in design tools.
+- **build-threejs-scroll-worlds** — Scroll-controlled Three.js/WebGL scrollytelling worlds.
 - **brand-assets-gen** — Generate a full brand-assets file from `design.md`/`requirements.md` specs.
 - **design-creator** — Establish and maintain a unified `Design.md` for any digital product.
 - **impeccable** — UI design automation via the Impeccable agent skill (critique, polish, redesign).
 - **open-design** — Open Design local-first workspace for design artifacts.
 - **penpot** — Reference knowledge for Penpot (boards, components, tokens, prototyping).
 - **taste-skill** — Anti-slop design rules for AI-generated frontends.
-
-### Frontend & creative web
-- **build-threejs-scroll-worlds** — Scroll-controlled Three.js/WebGL scrollytelling experiences.
 
 ### Coding & workflow
 Use when writing, reviewing, scaffolding, or planning code work.
@@ -42,14 +40,19 @@ Use when writing, reviewing, scaffolding, or planning code work.
 - **ponytail-debt** — Ledger of every `ponytail:` shortcut deferred.
 - **ponytail-gain** — Measured savings display (code, cost, speed).
 - **ponytail-help** — Quick reference for ponytail levels, skills, commands.
-- **program-structure-generator** — Generate project directory/file scaffolding from Markdown descriptions.
-- **runbook-writer** — Maintain hand-followable, step-by-step runbooks of completed tasks.
-- **skill-creator** — Create, edit, evaluate, and optimize agent skills.
 - **workstream-orchestrator** — Plan parallel/serial execution order for multi-task change sets.
+
+### Meta-skills (authoring & capture)
+- **skill-creator** — Create, edit, evaluate, and optimize agent skills.
+- **playbook** — Turn an executed task into a minimal, replayable step-by-step `.md`.
+
+### Content creation & marketing
+- **marketing-agent-team** — Six-agent short-form video sales pipeline (trend → script → produce → review → distribute → analyze).
+- **video-script-analyzer** — Extract a creator's taught scriptwriting framework from a video into a Markdown guide.
 
 ### Browser automation
 - **jev-browser** — Token-cheap browser automation via jev-ultrafast's indexed action space (no API keys).
-- **tools/jev-ultrafast** — The underlying Python engine (vendored copy; upstream: [browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast)).
+- **browser-automation/jev-ultrafast** — The underlying Python engine (vendored copy; upstream: [browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast)).
 
 ### Desktop control (GUI apps)
 - **computer-use** — Operate desktop apps through the accessibility tree and screenshots.
