@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HarnessAuditTrace",
+  "description": "Machine-readable sidecar schema for harness-audit reports.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "audit_meta",
+    "metrics",
+    "timeline",
+    "decisions",
+    "evidence_map",
+    "dead_ends",
+    "blind_spots",
+    "harness_mechanics",
+    "output_traceability"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "audit_meta": {
+      "type": "object",
+      "required": ["audit_id", "created_at", "mode", "harness", "outcome", "reasoning_visibility", "summary"],
+      "properties": {
+        "audit_id": { "type": "string" },
+        "title": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "mode": { "type": "string", "enum": ["in-session", "post-hoc"] },
+        "harness": { "type": "string" },
+        "input_source": { "type": "string" },
+        "outcome": { "type": "string", "enum": ["success", "partial", "failed", "aborted"] },
+        "reasoning_visibility": { "type": "string", "enum": ["explicit", "partial", "none"] },
+        "report_path": { "type": "string" },
+        "summary": { "type": "string" }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "total_events": { "type": "integer" },
+        "total_tool_calls": { "type": "integer" },
+        "failed_tool_calls": { "type": "integer" },
+        "retry_loops": { "type": "integer" },
+        "redundant_checks": { "type": "integer" },
+        "unique_targets_inspected": { "type": "integer" },
+        "tools_by_name": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "calls": { "type": "integer" },
+              "errors": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step", "phase", "action", "outcome", "epistemic_tag", "citations"],
+        "properties": {
+          "step": { "type": "integer" },
+          "phase": { "type": "string" },
+          "tool": { "type": ["string", "null"] },
+          "action": { "type": "string" },
+          "outcome": { "type": "string" },
+          "epistemic_tag": { "type": "string", "enum": ["OBSERVED", "INFERRED", "UNKNOWN"] },
+          "citations": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "topic", "chosen", "epistemic_tag", "citations"],
+        "properties": {
+          "id": { "type": "string" },
+          "topic": { "type": "string" },
+          "options_considered": { "type": "array", "items": { "type": "string" } },
+          "chosen": { "type": "string" },
+          "rejected": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "option": { "type": "string" },
+                "reason": { "type": "string" }
+              }
+            }
+          },
+          "epistemic_tag": { "type": "string", "enum": ["OBSERVED", "INFERRED", "UNKNOWN"] },
+          "citations": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "evidence_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["target", "target_type", "finding", "used_in_output", "citations"],
+        "properties": {
+          "target": { "type": "string" },
+          "target_type": { "type": "string", "enum": ["file", "command", "url", "search", "tool", "other"] },
+          "purpose": { "type": "string" },
+          "finding": { "type": "string" },
+          "used_in_output": { "type": "boolean" },
+          "citations": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "dead_ends": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["description", "error_signal", "resolution", "citations"],
+        "properties": {
+          "description": { "type": "string" },
+          "error_signal": { "type": "string" },
+          "retry_count": { "type": "integer" },
+          "resolution": { "type": "string" },
+          "citations": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "blind_spots": {
+      "type": "object",
+      "required": ["unverified_assumptions", "not_checked"],
+      "properties": {
+        "unverified_assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "assumption": { "type": "string" },
+              "epistemic_tag": { "type": "string", "enum": ["OBSERVED", "INFERRED", "UNKNOWN"] },
+              "citations": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "not_checked": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "harness_mechanics": {
+      "type": "object",
+      "required": ["tool_efficiency_notes", "steering_factors", "verification_discipline"],
+      "properties": {
+        "tool_efficiency_notes": { "type": "array", "items": { "type": "string" } },
+        "steering_factors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "factor": { "type": "string" },
+              "effect": { "type": "string" },
+              "epistemic_tag": { "type": "string", "enum": ["OBSERVED", "INFERRED", "UNKNOWN"] },
+              "citations": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "verification_discipline": { "type": "string" }
+      }
+    },
+    "output_traceability": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_or_deliverable", "verification_status", "evidence_citations"],
+        "properties": {
+          "claim_or_deliverable": { "type": "string" },
+          "verification_status": { "type": "string", "enum": ["verified", "partially-verified", "unverified"] },
+          "evidence_citations": { "type": "array", "items": { "type": "string" } },
+          "gap_or_risk": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -42,7 +42,8 @@ Use when writing, reviewing, scaffolding, or planning code work.
 - **ponytail-help** — Quick reference for ponytail levels, skills, commands.
 - **workstream-orchestrator** — Plan parallel/serial execution order for multi-task change sets.
 
-### Meta-skills (authoring & capture)
+### Meta-skills (authoring, capture & audit)
+- **harness-audit** — Record and audit an agent/harness's decision process, evidence trail, dead ends, and blind spots (live or post-hoc) into Markdown + JSON.
 - **skill-creator** — Create, edit, evaluate, and optimize agent skills.
 - **playbook** — Turn an executed task into a minimal, replayable step-by-step `.md`.
 
