@@ -11,10 +11,11 @@ A post that sends viewers to a broken page or a wrong price damages trust and wa
 
 ## Procedure
 
-1. Read the CTA destination from the package: `trial`, `demo`, `purchase`, or `comment_keyword`.
-2. Fetch the destination URL from `config/product-brief.yaml`. The check passes when:
+1. Read the CTA destination from the package: `trial`, `demo`, `waitlist`, `purchase`, or `comment_keyword`.
+2. Fetch the destination URL from `config/product-brief.yaml` (`waitlist.url` for `waitlist`, `purchase_url` for `purchase`). The check passes when:
    - the response is a success status (2xx), without redirects to an unknown domain
-   - the price or trial text on the page matches the product brief
+   - for `trial`/`demo`/`purchase`, the price or trial text on the page matches the product brief
+   - for `waitlist`, the signup form renders and matches the pre-launch offer in the brief
    - for `demo`, the test account can sign in and the demo flow starts
 3. For `comment_keyword`, check that the keyword is not already used by another active post.
 4. Record the result in the store with the time of the check.

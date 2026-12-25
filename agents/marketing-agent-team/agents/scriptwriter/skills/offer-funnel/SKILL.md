@@ -19,9 +19,9 @@ Each post targets one step:
 
 | Funnel goal | Target | CTA destination |
 |---|---|---|
-| `awareness` | Views and follows | `demo` or a soft follow prompt |
-| `trust` | Saves, shares, and comments | `demo` |
-| `direct_sale` | Trial starts and purchases | `trial` or `purchase` |
+| `awareness` | Views and follows | `demo`, `waitlist`, or a soft follow prompt |
+| `trust` | Saves, shares, and comments | `demo` or `waitlist` |
+| `direct_sale` | Trial starts, waitlist signups, and purchases | `trial`, `waitlist`, or `purchase` |
 
 ## Procedure
 
@@ -36,6 +36,7 @@ Each post targets one step:
 - One CTA per post.
 - Never send traffic to a link that is not in the product brief.
 - Never state a discount, price, or limited offer unless the product brief lists it and it is currently active.
+- The `waitlist` CTA is allowed only when `waitlist.available` is true and `waitlist.url` is set.
 - The `purchase` CTA is allowed only when `purchase_url` is set and the product has been tested for purchase.
 - For `direct_sale`, the first CTA should be the trial or demo when one exists. A purchase CTA with no earlier step usually converts poorly for software.
 
@@ -45,7 +46,7 @@ Each post targets one step:
 funnel_goal: awareness | trust | direct_sale
 cta:
   text: <market language>
-  destination: trial | demo | purchase | comment_keyword
+  destination: trial | demo | waitlist | purchase | comment_keyword
   tracked: true
   keyword: <only for comment_keyword>
 ```

@@ -45,6 +45,7 @@ Decide what the project publishes next. Find open slots in the cadence, then fin
 - Trend keywords are written in the market language. The brief fields are written in English, so other agents can read them.
 - Never use a trend source that is not in `market.yaml`. If no approved source exists, create a task to configure one. Do not guess trends from memory.
 - Do not rely on engagement numbers for other accounts unless the configured source provides them.
+- Check draft angles, theses, and hooks against any brand voice, banned-word, and pre-launch rules in `brand/Design.md` and `config/product-brief.yaml` before writing the brief (do not promise undecided pricing such as "free" or describe unbuilt roadmap items as live features). The Reviewer performs final verification downstream.
 
 ## Brief format
 

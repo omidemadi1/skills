@@ -13,9 +13,9 @@ Keep content on-brand. A trend earns a slot only when it fits one of the pillars
 
 1. For each candidate, compare its topic with every pillar's `description` and `example_topics`.
 2. If a pillar matches, return its `id`. Also return the matching reason in one line.
-3. If no pillar matches, try one reframe: find a way to connect the trend to a pillar's description without forcing it. Keep the reframe only if you can state the connection in one sentence that a reader would accept.
+3. If no pillar matches directly, try one reframe: find a way to connect the trend to a pillar's description without forcing it. Distinguish between **endorsing** an off-brand trend (reject) and **inverting it into a counter-angle** that directly serves a pillar (reframe = yes — for example, countering a "buy 9 staples under $100" shopping list with a "build it from what you already own first" take). Keep the reframe only if you can state the connection in one sentence that a reader would accept and that does not violate brand positioning.
 4. If the reframe does not work, reject the candidate and record the reason.
-5. Check `excluded_topics`. A candidate that matches an excluded topic is rejected, even if it matches a pillar.
+5. Check `excluded_topics`. A candidate that matches an excluded topic is rejected, even if it matches a pillar or could be counter-framed.
 
 ## Rules
 

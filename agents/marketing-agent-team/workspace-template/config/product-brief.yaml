@@ -3,7 +3,7 @@
 
 product:
   name: "TODO"
-  type: digital
+  type: "TODO"
   outcome: "TODO"             # the result the user gets, in one sentence
   current_version: "TODO"
   features: []                # the only features content may mention
@@ -21,6 +21,10 @@ trial:
 demo:
   available: false            # boolean
   test_account: ""            # reference only. Keep credentials in config/.env.
+
+waitlist:
+  available: false            # boolean; use for pre-launch products without trial/demo/purchase
+  url: ""                     # https only when available is true
 
 purchase_url: "TODO"          # https only
 refund_policy: "TODO"

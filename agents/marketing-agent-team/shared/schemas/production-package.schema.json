@@ -52,7 +52,7 @@
       "required": ["text", "destination", "tracked"],
       "properties": {
         "text": {"type": "string"},
-        "destination": {"enum": ["trial", "demo", "purchase", "comment_keyword"]},
+        "destination": {"enum": ["trial", "demo", "waitlist", "purchase", "comment_keyword"]},
         "tracked": {"type": "boolean", "const": true}
       }
     },
