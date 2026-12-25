@@ -1,10 +1,19 @@
-# Skills & Tools Catalog
+# AI Toolkit
 
-Personal collection of agent skills, subagents, and tools, organized by **use case**.
-Clone this repo and copy (or symlink) any folder into your coding agent's skills directory.
+Personal collection of agent skills, subagents, multi-agent teams, and supporting tools.
+Clone this repo and copy (or symlink) any skill or agent into your coding agent's directory.
 
 ```
-git clone https://github.com/omidemadi1/skills.git
+git clone https://github.com/omidemadi1/skills.git ai-toolkit
+```
+
+## Layout
+
+```
+ai-toolkit/
+├── skills/   Standalone skills, grouped by use case
+├── agents/   Standalone subagents and multi-agent teams
+└── tools/    Supporting code and vendored engines
 ```
 
 ## Install locations
@@ -20,7 +29,7 @@ git clone https://github.com/omidemadi1/skills.git
 Each skill is a folder containing a `SKILL.md` (plus optional `references/`, `scripts/`, `assets/`).
 Subagents go to `~/.agents/agents/` (Qoder) or the agent's equivalent.
 
-## Catalog by use case
+## Skills (`skills/`)
 
 ### Design & brand creation
 Use when creating a visual identity, UI, brand assets, or working in design tools.
@@ -48,12 +57,10 @@ Use when writing, reviewing, scaffolding, or planning code work.
 - **playbook** — Turn an executed task into a minimal, replayable step-by-step `.md`.
 
 ### Content creation & marketing
-- **marketing-agent-team** — Six-agent short-form video sales pipeline (trend → script → produce → review → distribute → analyze).
 - **video-script-analyzer** — Extract a creator's taught scriptwriting framework from a video into a Markdown guide.
 
 ### Browser automation
 - **jev-browser** — Token-cheap browser automation via jev-ultrafast's indexed action space (no API keys).
-- **browser-automation/jev-ultrafast** — The underlying Python engine (vendored copy; upstream: [browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast)).
 
 ### Desktop control (GUI apps)
 - **computer-use** — Operate desktop apps through the accessibility tree and screenshots.
@@ -74,5 +81,9 @@ Use when writing, reviewing, scaffolding, or planning code work.
 ### Shopping & procurement
 - **shopping-assistant** — BOM generation with live pricing from Digikala and Torob MCP servers.
 
-### Subagents (`agents/`)
-- **workstream-planner** — Read-only release planner: builds dependency/contention graph, returns parallel execution waves.
+## Agents (`agents/`)
+- **workstream-planner** (`agents/workstream-planner.md`) — Read-only release planner: builds dependency/contention graph, returns parallel execution waves.
+- **marketing-agent-team** (`agents/marketing-agent-team/`) — Six-agent short-form video sales pipeline (trend → script → produce → review → distribute → analyze), including `google-flow-studio` (on `video-producer`) and `visual-content-strategy` (on `scriptwriter`).
+
+## Tools (`tools/`)
+- **jev-ultrafast** (`tools/jev-ultrafast/`) — Python engine powering `jev-browser` (vendored copy; upstream: [browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast)).
