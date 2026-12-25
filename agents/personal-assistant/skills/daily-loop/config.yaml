@@ -1,0 +1,42 @@
+# Daily loop settings.
+
+schedule:
+  checkin_time: "22:00"
+  plan_time: "06:00"
+  timezone: Europe/London       # the cron jobs use Hermes's timezone setting; keep these equal
+
+tasks:
+  format: areas                 # areas = areas -> projects -> tasks (your bot's file); flat = a plain list
+  file: ~/tasks/tasks.json      # the JSON file your Telegram task bot reads and writes
+  # Used only when format is flat. Area format needs none of these.
+  id_field: id
+  title_field: title
+  status_field: status
+  priority_field: priority      # values: high, medium, low
+  due_field: due                # ISO date, e.g. 2026-12-24
+  project_field: project
+  open_values: [open]           # status values that count as not done
+  done_value: done
+
+plan:
+  priority_weights: {high: 3, medium: 2, low: 1}
+
+planning:
+  capacity_default: 4           # effort units per day until there is enough check-in history
+  capacity_min: 2
+  capacity_max: 12
+  horizon_days: 21              # how far ahead tasks are scheduled
+  effort_units: {small: 1, medium: 2, large: 3}
+
+vault:
+  path: ~/Obsidian/Vault
+  daily_folder: Daily           # one check-in note per day
+  plans_folder: Plans           # one plan note per day, with a week preview
+  priorities_note: Priorities.md
+  context_note: Context.md      # what you are working on, why things slipped, capacity
+
+usermd:
+  path: ~/.hermes/memories/USER.md
+  char_limit: 1375              # Hermes's user-profile cap
+
+data_dir: null                  # null = data/ inside this skill

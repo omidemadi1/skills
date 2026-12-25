@@ -1,0 +1,12 @@
+# Investment arithmetic settings. Holdings are read from your file each time and never stored.
+currency: GBP
+holdings_file: ~/finance/holdings.csv   # columns: symbol, quantity, price
+asset_classes:                          # symbol -> class
+  VWRL: equities
+  IGLT: bonds
+  CASH: cash
+targets:                                # target share of the total, should sum to 1
+  equities: 0.70
+  bonds: 0.20
+  cash: 0.10
+drift_threshold: 0.05                   # report a class only when it is this far from target

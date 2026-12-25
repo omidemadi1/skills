@@ -1,0 +1,16 @@
+# Voice transcription settings. Secrets go in .env, not here.
+
+transcription:
+  api_base: https://api.openai.com/v1
+  model: gpt-4o-transcribe        # or whisper-1
+  language: null                  # null = detect per note (English and Persian)
+  vocabulary_hint: "Voice note in English or Persian. May include names of projects and tools."
+  max_retries: 3
+
+audio:
+  retention_days: 7               # 0 = delete audio right after transcription
+
+obsidian:
+  vault_path: ~/Obsidian/Vault    # change to your vault
+  inbox_folder: Inbox             # transcripts are written here
+  audio_folder: Inbox/attachments # audio files are kept here

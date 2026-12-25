@@ -1,0 +1,4 @@
+vault:
+  path: ~/Obsidian/Vault
+  projects_folder: Projects      # one note per project, same sections as the template
+  ideas_file: Ideas/Inbox.md     # one line per idea, with a checkbox

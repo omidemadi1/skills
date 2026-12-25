@@ -1,0 +1,8 @@
+# Reading queue settings.
+pipeline:
+  # Your second-brain pipeline's command, as a list. Leave null to queue items only.
+  # Example: ["/home/omid/second-brain/run.sh", "ingest"]
+  command: null
+  timeout_seconds: 120
+
+data_dir: null

@@ -1,0 +1,31 @@
+# Finance settings. Edit the column names to match your bank's or app's CSV export.
+currency: GBP
+
+csv:
+  delimiter: ","
+  date_column: Date
+  date_format: "%Y-%m-%d"        # e.g. %d/%m/%Y for 20/12/2026
+  description_column: Description
+  amount_column: Amount          # money out is negative; use decimal_comma for 1.234,50 style
+  decimal_comma: false
+  # Any mapped column whose name contains one of these is refused. Unmapped columns are never read.
+  sensitive_patterns: [account, card, iban, sort code, number]
+
+# First matching keyword wins. Lower-case substring match on the description.
+categories:
+  groceries: [tesco, aldi, lidl, carrefour, supermarket]
+  transport: [uber, bus, train, fuel, parking]
+  subscriptions: [netflix, spotify, icloud, youtube]
+  eating out: [restaurant, cafe, deliveroo, takeaway]
+
+# Monthly limits per category, in currency units.
+budgets:
+  groceries: 300
+  eating out: 120
+
+# Recurring bills, used for reminders. day = day of the month it is due.
+bills:
+  - {name: Rent, amount: 900, day: 1}
+  - {name: Internet, amount: 35, day: 12}
+
+data_dir: null
